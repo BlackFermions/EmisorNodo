@@ -1,0 +1,8 @@
+# Identidad y configuración de cada nodo: no se suben.
+certs/*
+!certs/LEEME.md
+emisor.toml
+.venv/
+logs/
+__pycache__/
+*.pyc

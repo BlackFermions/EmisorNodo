@@ -1,0 +1,27 @@
+# Plantilla del servicio systemd del emisor. No se copia a mano: instalar.sh
+# reemplaza @USUARIO@ y @RAIZ@ y la instala como /etc/systemd/system/camdetector-emisor.service.
+[Unit]
+Description=Emisor del nodo: envía a la central lo que detecta CamDetector
+Documentation=file://@RAIZ@/README.md
+Wants=network-online.target
+After=network-online.target camdetector.service
+# Sin límite de reintentos: si internet o el broker fallan, se sigue intentando.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=@USUARIO@
+WorkingDirectory=@RAIZ@
+ExecStart=/bin/bash @RAIZ@/ejecutar.sh
+Restart=always
+RestartSec=10
+# SIGINT/SIGTERM: el emisor publica "detenido" y se desconecta limpio.
+KillSignal=SIGTERM
+TimeoutStopSec=15
+# El registro va a logs/emisor.log; al journal solo los errores de arranque.
+StandardOutput=null
+StandardError=journal
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

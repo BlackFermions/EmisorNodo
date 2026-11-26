@@ -1,0 +1,30 @@
+# Configuración del emisor de este nodo.
+# El instalador la copia a emisor.toml (que no se sube a git) y pone el ID del nodo.
+
+[nodo]
+# ID del nodo: debe ser igual al nombre (CN) de su certificado, p. ej. "piloto-02".
+# El broker solo deja publicar en el canal de ese nombre.
+id = "CAMBIAR"
+# Base de CamDetector (relativa a esta carpeta). Con los dos proyectos clonados
+# uno al lado del otro, no hace falta cambiarla.
+base = "../CamDetector/data/camdetector.db"
+
+[central]
+broker = "datosseguridad.stpingenieria.com.pe"
+puerto = 8883
+
+[certificados]
+# Los tres archivos los entrega quien administra la CA; no se suben a git.
+ca = "certs/ca.crt"
+nodo = "certs/nodo.crt"
+clave = "certs/nodo.key"
+
+[envio]
+intervalo_s = 0.05    # cada cuánto se mira si hay filas nuevas
+latido_s = 10         # estado "en_linea" cada N s
+keepalive_s = 10      # el broker declara el nodo caído tras ~1,5 × keepalive sin respuesta
+lote = 200            # filas por tabla en cada vuelta
+
+[registro]
+archivo = "logs/emisor.log"   # rota solo: 5 archivos de 5 MB
+espera_hora_s = 120           # al arrancar, espera hasta N s a que la hora se sincronice
